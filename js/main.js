@@ -1,3 +1,7 @@
+import renderOrder, {updateCount} from "./ui.js";
+
+import { formatRupees,calcTotal } from "./utils/money.js";
+
 
 // B1
 
@@ -34,80 +38,65 @@ title.textContent = "Chai Stop — Order Board · " +
     });
 
 
-// B4
+// // B4
 
-function renderOrder(order) {
+// function renderOrder(order) {
 
-    const li = document.createElement("li");
+//     const li = document.createElement("li");
 
-    li.className = "order";
+//     li.className = "order";
 
-    li.dataset.id = order.id;
+//     li.dataset.id = order.id;
 
-    const name = document.createElement("span");
+//     const name = document.createElement("span");
 
-    name.textContent = order.name + " — " +
-        order.qty + " × " +
-        order.drink + " — Rs. " +
-        order.total;
+//     name.textContent = order.name + " — " +
+//         order.qty + " × " +
+//         order.drink + " — Rs. " +
+//         order.total;
 
-    const doneButton = document.createElement("button");
+//     const doneButton = document.createElement("button");
 
-    doneButton.className = "btn-done";
+//     doneButton.className = "btn-done";
 
-    doneButton.textContent = "Done";
+//     doneButton.textContent = "Done";
 
-    const deleteButton = document.createElement("button");
+//     const deleteButton = document.createElement("button");
 
-    deleteButton.className = "btn-delete";
+//     deleteButton.className = "btn-delete";
 
-    deleteButton.textContent = "Delete";
+//     deleteButton.textContent = "Delete";
 
-    li.append(name, doneButton, deleteButton);
+//     li.append(name, doneButton, deleteButton);
 
-    orderList.append(li);
-}
-
-renderOrder({
-    id: 1,
-    name: "Priya",
-    drink: "Masala chai",
-    qty: 2,
-    total: 60
-});
-
-renderOrder({
-    id: 2,
-    name: "Rahul",
-    drink: "Filter coffee",
-    qty: 1,
-    total: 40
-});
+//     orderList.append(li);
+// }
 
 
-// B5.
 
-function updateCount() {
+// // B5.
 
-    const count = orderList.children.length;
+// function updateCount() {
 
-    orderCount.textContent = "(" + count + ")";
+//     const count = orderList.children.length;
 
-    if (count > 0) {
-        emptyMsg.hidden = true;
-    } else {
-        emptyMsg.hidden = false;
-    }
-}
+//     orderCount.textContent = "(" + count + ")";
+
+//     if (count > 0) {
+//         emptyMsg.hidden = true;
+//     } else {
+//         emptyMsg.hidden = false;
+//     }
+// }
 
 
-updateCount();
+// updateCount();
 
 
 
 //C1
 
-const nameCount = dcoument.querySelector("#name-count");
+const nameCount = document.querySelector("#name-count");
 
 nameInput.addEventListener("input", function () {
 
@@ -134,9 +123,9 @@ function updateTotal() {
 
     const quantity = Number(qtyInput.value);
 
-    const finalTotal = price * quantity;
+    const result = calcTotal(price, quantity);
 
-    total.textContent = "Rs. " + finalTotal;
+    total.textContent = formatRupees(result);
 
 }
 
@@ -146,52 +135,7 @@ qtyInput.addEventListener("input", updateTotal);
 
 
 
-function renderOrder(order) {
 
-    const li = document.createElement("li");
-
-    li.className = "order";
-
-    li.dataset.id = order.id;
-
-    const name = document.createElement("span");
-
-    name.textContent =
-        order.name + " — " +
-        order.qty + " × " +
-        order.drink + " — Rs. " +
-        order.total;
-
-    const doneButton = document.createElement("button");
-
-    doneButton.className = "btn-done";
-
-    doneButton.textContent = "Done";
-
-    const deleteButton = document.createElement("button");
-
-    deleteButton.className = "btn-delete";
-
-    deleteButton.textContent = "Delete";
-
-    li.append(name, doneButton, deleteButton);
-
-    orderList.append(li);
-
-}
-
-
-
-
-function updateCount() {
-
-    const count = orderList.children.length;
-
-    orderCount.textContent = "(" + count + ")";
-
-    emptyMsg.hidden = count > 0;
-
-}
 
 
 // C3
@@ -253,7 +197,7 @@ form.addEventListener("submit", function (event) {
 
         qty: quantity,
 
-        total: price * quantity
+        total: calcTotal(price,quantity)
 
     };
 
