@@ -208,7 +208,7 @@ form.addEventListener("submit", function (event) {
 
     updateCount();
 
-  
+   showToast(name);
 
     form.reset();
 
@@ -260,4 +260,48 @@ updateCount();
 
 updateTotal();
 
+
+
+// E1: 
+
+function updateClock() {
+
+    const currentTime = new Date();
+
+    clock.textContent = currentTime.toLocaleTimeString("en-GB", {
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit"
+    });
+
+}
+
+
+updateClock();
+
+
+setInterval(updateClock, 1000);
+
+//E2:
+
+
+let toastTimer;
+
+function showToast(customerName) {
+
+    toast.textContent = "Order added for " + customerName;
+
+    toast.hidden = false;
+
+    
+    clearTimeout(toastTimer);
+
+   
+    toastTimer = setTimeout(function () {
+
+        toast.hidden = true;
+
+    }, 3000);
+
+}
 
