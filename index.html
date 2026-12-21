@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chai Stop</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="top">
+    <h1 id="title">Chai Stop — Order Board</h1>
+    <p id="clock">--:--:--</p>
+  </header>
+
+  <main class="layout">
+    <section class="panel">
+      <h2>New order</h2>
+      <form id="order-form">
+        <label for="customer">Customer name</label>
+        <input id="customer" name="customer" type="text">
+        <p id="name-count" class="hint">0 / 20</p>
+
+        <label for="drink">Drink</label>
+        <select id="drink" name="drink">
+          <option value="Masala chai" data-price="30">Masala chai — Rs. 30</option>
+          <option value="Filter coffee" data-price="40">Filter coffee — Rs. 40</option>
+          <option value="Lemon tea" data-price="25">Lemon tea — Rs. 25</option>
+        </select>
+
+        <label for="qty">Quantity</label>
+        <input id="qty" name="qty" type="number" value="1">
+
+        <p class="total">Total: <strong id="total">Rs. 30</strong></p>
+        <p id="error" class="error" hidden></p>
+        <button type="submit">Add order</button>
+      </form>
+    </section>
+
+    <section class="panel">
+      <h2>Orders <span id="order-count">(0)</span></h2>
+      <p id="empty-msg" class="hint">No orders yet.</p>
+      <ul id="order-list"></ul>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" hidden></div>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

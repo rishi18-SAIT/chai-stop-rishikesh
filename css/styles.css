@@ -1,0 +1,28 @@
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, "Segoe UI", Arial, sans-serif; background: #fbf6ef; color: #2b2b2b; line-height: 1.5; }
+.top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+  padding: 16px 24px; background: #5b4636; color: white; }
+.top.open { background: #2f7d5b; }
+.top h1 { margin: 0; font-size: 1.4rem; }
+#clock { margin: 0; font-family: ui-monospace, Consolas, monospace; font-size: 1.2rem; }
+.layout { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; padding: 24px; max-width: 1000px; margin: 0 auto; }
+.panel { background: white; border: 1px solid #e6dccf; border-radius: 12px; padding: 20px; }
+.panel h2 { margin-top: 0; }
+label { display: block; font-weight: 600; margin-top: 12px; }
+input, select { width: 100%; padding: 8px 10px; font: inherit; border: 1px solid #c9bcae; border-radius: 8px; }
+button { font: inherit; cursor: pointer; border: 0; border-radius: 8px; padding: 8px 14px; background: #5b4636; color: white; }
+form button[type="submit"] { margin-top: 12px; width: 100%; }
+.hint { color: #777; font-size: 0.9rem; margin: 4px 0; }
+.hint.over { color: #c0392b; font-weight: 700; }
+.total { font-size: 1.1rem; }
+.error { color: #c0392b; background: #fdecea; padding: 8px; border-radius: 8px; }
+#order-list { list-style: none; padding: 0; margin: 0 0 12px; }
+.order { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 10px; border-bottom: 1px solid #eee; }
+.order.done { opacity: 0.55; text-decoration: line-through; }
+.waiting { margin-left: auto; font-size: 0.85rem; color: #8a6d3b; font-family: ui-monospace, Consolas, monospace; text-decoration: none; }
+.btn-done, .btn-delete { padding: 4px 10px; font-size: 0.85rem; }
+.btn-done { background: #2f7d5b; }
+.btn-delete { background: #c0392b; }
+#clear-done { background: #8a7a6b; }
+.toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: #2b2b2b; color: white;
+  padding: 12px 20px; border-radius: 999px; box-shadow: 0 6px 20px rgb(0 0 0 / 0.25); }
